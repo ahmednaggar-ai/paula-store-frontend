@@ -2,7 +2,7 @@
 
 Angular storefront and admin dashboard for **PAULA** motorcycle apparel (hoodies and helmet-ready masks).
 
-The app talks to the Express API in `../Backend` at `http://localhost:3000/api`. Set `useMockApi` to `true` in the environment file only when you want the local mock catalog instead of that API.
+The app talks to the live API at `https://paula-store-backend-production.up.railway.app/api`. Set `useMockApi` to `true` in the environment file only when you want the local mock catalog instead of that API.
 
 ## Stack
 
@@ -36,7 +36,7 @@ The app talks to the Express API in `../Backend` at `http://localhost:3000/api`.
 
 ## Getting started
 
-Start MongoDB and the API first (`../Backend`: `npm run seed`, then `npm start`). Then:
+The live API is already running. Then:
 
 ```bash
 cd Paula_Store_Frontend
@@ -59,7 +59,7 @@ App: [http://localhost:4200](http://localhost:4200)
 - Production: `src/environments/environment.production.ts`
 
 ```ts
-apiUrl: 'http://localhost:3000/api'
+apiUrl: 'https://paula-store-backend-production.up.railway.app/api'
 useMockApi: false
 tokenStorageKey: 'paula_admin_token'
 userStorageKey: 'paula_admin_user'
@@ -80,7 +80,7 @@ Roles accepted by the dashboard: `admin` and `manager`.
 
 ## API the dashboard uses
 
-Base URL: `http://localhost:3000/api`
+Base URL: `https://paula-store-backend-production.up.railway.app/api`
 
 Protected calls send `Authorization: Bearer <accessToken>`. Errors use `{ "message": "..." }`.
 

@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.paula-store.com/api',
+  apiUrl: 'https://paula-store-backend-production.up.railway.app/api',
   useMockApi: false,
   appName: 'PAULA',
   tokenStorageKey: 'paula_admin_token',
