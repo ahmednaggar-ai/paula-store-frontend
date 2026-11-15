@@ -1,4 +1,6 @@
-@if (about(); as content) {
+@if (storeError()) {
+  <app-support-notice />
+} @else if (about(); as content) {
   <div class="about-hero">
     <div class="container animate-rise">
       <p class="section__eyebrow">About PAULA</p>

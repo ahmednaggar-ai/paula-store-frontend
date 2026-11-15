@@ -1,4 +1,6 @@
-@if (landing(); as content) {
+@if (storeError()) {
+  <app-support-notice />
+} @else if (landing(); as content) {
   <section class="hero" [ngStyle]="heroStyle()">
     <img
       class="hero__fill"

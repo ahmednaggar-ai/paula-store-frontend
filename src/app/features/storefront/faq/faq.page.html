@@ -4,7 +4,9 @@
 </div>
 
 <section class="container section faq">
-  @if (loading()) {
+  @if (storeError()) {
+    <app-support-notice />
+  } @else if (loading()) {
     <app-loading-state />
   } @else {
     <p-accordion [multiple]="true" value="0">

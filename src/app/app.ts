@@ -37,7 +37,12 @@ export class App implements OnInit {
     // Initial open only — page navigations use skeletons instead of the overlay.
     this.loader.show({ mode: 'full' });
     forkJoin({
-      bootstrap: this.bootstrap.load().pipe(catchError(() => of(null))),
+      bootstrap: this.bootstrap.load().pipe(
+        catchError(() => {
+          this.loader.hide();
+          return of(null);
+        }),
+      ),
       products: this.products
         .getProducts({ visibleOnly: true })
         .pipe(catchError(() => of({ data: [], total: 0, page: 1, pageSize: 0 }))),

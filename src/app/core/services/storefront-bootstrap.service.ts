@@ -57,7 +57,7 @@ export class StorefrontBootstrapService {
             },
             error: () => {
               this.loadingSignal.set(false);
-              this.errorSignal.set('Unable to load storefront content.');
+              this.errorSignal.set('support');
               this.request$ = null;
             },
           }),

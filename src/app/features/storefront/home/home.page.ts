@@ -6,11 +6,12 @@ import { ProductService } from '../../../core/services/product.service';
 import { StorefrontBootstrapService } from '../../../core/services/storefront-bootstrap.service';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { LoadingState } from '../../../shared/components/loading-state/loading-state';
+import { SupportNotice } from '../../../shared/components/support-notice/support-notice';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
 
 @Component({
   selector: 'app-home-page',
-  imports: [NgStyle, RouterLink, ProductCard, LoadingState, EmptyState],
+  imports: [NgStyle, RouterLink, ProductCard, LoadingState, EmptyState, SupportNotice],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
@@ -23,6 +24,7 @@ export class HomePage implements OnInit {
   readonly newArrivals = signal<Product[]>([]);
   readonly bestSellers = signal<Product[]>([]);
 
+  readonly storeError = this.bootstrapService.error;
   readonly landing = this.bootstrapService.landing;
   readonly categories = this.bootstrapService.categories;
   readonly media = this.bootstrapService.media;

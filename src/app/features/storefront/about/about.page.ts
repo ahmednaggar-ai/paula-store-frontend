@@ -3,16 +3,18 @@ import { Component, OnInit, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StorefrontBootstrapService } from '../../../core/services/storefront-bootstrap.service';
 import { LoadingState } from '../../../shared/components/loading-state/loading-state';
+import { SupportNotice } from '../../../shared/components/support-notice/support-notice';
 
 @Component({
   selector: 'app-about-page',
-  imports: [NgStyle, RouterLink, LoadingState],
+  imports: [NgStyle, RouterLink, LoadingState, SupportNotice],
   templateUrl: './about.page.html',
   styleUrl: './about.page.scss',
 })
 export class AboutPage implements OnInit {
   private readonly bootstrapService = inject(StorefrontBootstrapService);
 
+  readonly storeError = this.bootstrapService.error;
   readonly about = this.bootstrapService.about;
 
   readonly visualStyle = computed(() => {
