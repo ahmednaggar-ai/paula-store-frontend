@@ -1,0 +1,156 @@
+.admin {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--paula-admin-bg);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.4rem 1rem;
+  background: var(--paula-admin-sidebar);
+  border-right: 1px solid #1f2733;
+}
+
+.sidebar__brand {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem 0.75rem 1rem;
+  border-bottom: 1px solid #1f2733;
+}
+
+.sidebar__brand span {
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
+  font-size: 1.3rem;
+}
+
+.sidebar__brand small {
+  color: var(--paula-muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  color: #a8b0bd;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.is-active {
+  background: #18202b;
+  color: #fff;
+  border-color: #243041;
+}
+
+.sidebar a.is-active {
+  box-shadow: inset 3px 0 0 var(--paula-accent);
+}
+
+.sidebar__storefront {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+.admin__main {
+  min-width: 0;
+}
+
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  background: rgba(13, 15, 18, 0.92);
+  border-bottom: 1px solid #1f2733;
+  backdrop-filter: blur(10px);
+}
+
+.admin-header__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.admin-user img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border: 1px solid #2a3444;
+}
+
+.admin-user strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.admin-user span {
+  color: var(--paula-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.icon-btn {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #2a3444;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin__content {
+  padding: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .admin {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(280px, 86vw);
+    z-index: 50;
+    transform: translateX(-105%);
+    transition: transform 0.25s ease;
+  }
+
+  .admin--sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+  }
+}

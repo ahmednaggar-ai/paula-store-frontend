@@ -1,0 +1,51 @@
+.about-hero {
+  padding: 4.5rem 0 3rem;
+  border-bottom: 1px solid var(--paula-border);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(232, 93, 4, 0.18), transparent 35%),
+    #0c0c0c;
+}
+
+.about-hero h1 {
+  margin: 0 0 0.75rem;
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  text-transform: uppercase;
+}
+
+.about-hero p:last-child {
+  margin: 0;
+  color: var(--paula-muted);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-grid p {
+  color: #cfcfcf;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.about-visual {
+  min-height: 420px;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--paula-border);
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

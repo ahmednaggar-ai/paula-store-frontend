@@ -1,0 +1,60 @@
+.page-head h1 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.toolbar input,
+.toolbar select {
+  min-height: 42px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #243041;
+  background: #12161c;
+  color: #fff;
+}
+
+.panel {
+  border: 1px solid #243041;
+  background: var(--paula-admin-surface);
+  padding: 0.5rem 0.75rem;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #243041;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--paula-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+td a {
+  color: var(--paula-text);
+}
+
+@media (max-width: 700px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+}

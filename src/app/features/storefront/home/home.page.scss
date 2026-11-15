@@ -1,0 +1,236 @@
+.hero {
+  position: relative;
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  background: #050505;
+}
+
+.hero__fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(28px) brightness(0.55) saturate(1.15);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.hero__media--desktop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.hero__copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  box-sizing: border-box;
+  padding-top: clamp(4rem, 12vh, 8rem);
+  pointer-events: none;
+}
+
+.hero__copy-text {
+  display: none;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, transparent 28%, transparent 48%, rgba(5, 5, 5, 0.78) 78%, rgba(5, 5, 5, 0.92) 100%),
+      #050505 var(--hero-mobile-image, url('/images/hero/hero-mobile.jpg')) center top / cover no-repeat;
+  }
+
+  .hero__fill,
+  .hero__media--desktop {
+    display: none !important;
+  }
+
+  .hero__copy {
+    position: absolute;
+    inset: 0;
+    align-content: end;
+    padding-top: 0;
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom, 0px) + 1.5rem);
+  }
+
+  .hero__copy-text {
+    display: block;
+  }
+
+  .hero__copy h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .hero__tagline {
+    margin: 0.85rem 0 0;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #f0f0f0;
+  }
+
+  .hero__pillars {
+    margin: 0.75rem 0 0;
+    padding-top: 0.65rem;
+    max-width: 15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .hero__actions {
+    margin-top: 1.25rem;
+  }
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.section--tight {
+  padding-top: 1rem;
+}
+
+.section--band {
+  background:
+    linear-gradient(90deg, rgba(232, 93, 4, 0.08), transparent 40%),
+    #0f0f0f;
+  border-block: 1px solid var(--paula-border);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.category-card {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.7);
+}
+
+.category-card div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1.25rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.category-card h3 {
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+}
+
+.category-card p {
+  margin: 0;
+  color: var(--paula-muted);
+}
+
+.story {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.story .btn {
+  margin-top: 1.25rem;
+}
+
+.story__visual {
+  min-height: 360px;
+  background-color: #111;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--paula-border);
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+blockquote {
+  margin: 0;
+  padding: 1.25rem;
+  background: var(--paula-surface);
+  border: 1px solid var(--paula-border);
+}
+
+blockquote p {
+  margin: 0 0 1rem;
+  color: #ddd;
+}
+
+blockquote footer {
+  display: grid;
+  gap: 0.15rem;
+}
+
+blockquote span {
+  color: var(--paula-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .category-grid,
+  .story,
+  .testimonials {
+    grid-template-columns: 1fr;
+  }
+}

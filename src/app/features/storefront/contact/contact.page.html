@@ -1,0 +1,38 @@
+<div class="container page-hero">
+  <h1>Contact</h1>
+  <p>Questions about fit, shipping, or custom drops — send a note.</p>
+</div>
+
+<section class="container section contact">
+  <div class="contact__info">
+    <h2>Reach the garage</h2>
+    <p>Email: hello&#64;paula.store</p>
+    <p>Hours: Mon–Fri, 9:00–18:00</p>
+    <p>We typically reply within one business day.</p>
+  </div>
+
+  <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+    <div class="field">
+      <label for="subject">Subject</label>
+      <input id="subject" formControlName="subject" />
+    </div>
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" formControlName="message"></textarea>
+    </div>
+    @if (message()) {
+      <p class="ok">{{ message() }}</p>
+    }
+    <button class="btn" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Sending...' : 'Send message' }}
+    </button>
+  </form>
+</section>

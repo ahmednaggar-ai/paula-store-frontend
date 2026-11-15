@@ -1,0 +1,26 @@
+<a class="card" [routerLink]="['/shop', product().id]">
+  <div class="card__media">
+    <img [src]="product().images[0]" [alt]="product().name" loading="lazy" />
+    <div class="card__badges">
+      @if (product().isNew) {
+        <span class="badge">New</span>
+      }
+      @if (product().discountPercent > 0) {
+        <span class="badge badge--accent">-{{ product().discountPercent }}%</span>
+      }
+      @if (product().stock === 0) {
+        <span class="badge badge--muted">Sold out</span>
+      }
+    </div>
+  </div>
+  <div class="card__body">
+    <p class="card__category">{{ product().categorySlug }}</p>
+    <h3>{{ product().name }}</h3>
+    <div class="card__price">
+      <span class="card__price-current">{{ product().price | price: product().discountPercent }}</span>
+      @if (product().discountPercent > 0) {
+        <span class="card__price-old">{{ product().price | currency }}</span>
+      }
+    </div>
+  </div>
+</a>

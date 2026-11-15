@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@use './styles/tokens';
+@use './styles/base';
+@import 'primeicons/primeicons.css';
+
+html.app-dark,
+body {
+  color-scheme: dark;
+}
+
+.p-datatable {
+  --p-datatable-header-cell-background: #151a21;
+  --p-datatable-row-background: #12161c;
+  --p-datatable-row-hover-background: #1a212b;
+}

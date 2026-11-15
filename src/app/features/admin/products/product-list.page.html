@@ -1,0 +1,78 @@
+<p-toast />
+<p-confirm-dialog />
+
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Catalog</p>
+    <h1>Products</h1>
+  </div>
+  <a routerLink="/admin/products/create" class="btn">Create product</a>
+</div>
+
+<form class="toolbar" [formGroup]="filters">
+  <input type="search" formControlName="search" placeholder="Search name or SKU" />
+  <select formControlName="categoryId">
+    <option value="">All categories</option>
+    @for (category of categories(); track category.id) {
+      <option [value]="category.id">{{ category.name }}</option>
+    }
+  </select>
+</form>
+
+@if (loading()) {
+  <app-loading-state />
+} @else {
+  <div class="panel">
+    <p-table [value]="products()" [paginator]="true" [rows]="8" styleClass="p-datatable-sm">
+      <ng-template #header>
+        <tr>
+          <th>Product</th>
+          <th>SKU</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Visible</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-product>
+        <tr>
+          <td>
+            <div class="product-cell">
+              <img [src]="product.images[0]" [alt]="product.name" />
+              <div>
+                <strong>{{ product.name }}</strong>
+                <p>{{ product.categorySlug }}</p>
+              </div>
+            </div>
+          </td>
+          <td>{{ product.sku }}</td>
+          <td>
+            {{ product.price | price: product.discountPercent }}
+            @if (product.discountPercent) {
+              <small class="muted"> ({{ product.price | currency }})</small>
+            }
+          </td>
+          <td [class.warn]="product.stock <= 10">{{ product.stock }}</td>
+          <td>
+            <p-toggleswitch
+              [ngModel]="product.visible"
+              [ngModelOptions]="{ standalone: true }"
+              (onChange)="toggleVisibility(product)"
+            />
+          </td>
+          <td>{{ product.status }}</td>
+          <td class="actions">
+            <a [routerLink]="['/admin/products/edit', product.id]">Edit</a>
+            <button type="button" (click)="confirmDelete(product)">Delete</button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="7">No products found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+}

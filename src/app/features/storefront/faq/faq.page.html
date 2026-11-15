@@ -1,0 +1,22 @@
+<div class="container page-hero">
+  <h1>FAQ</h1>
+  <p>Shipping, products, orders, and returns.</p>
+</div>
+
+<section class="container section faq">
+  @if (loading()) {
+    <app-loading-state />
+  } @else {
+    <p-accordion [multiple]="true" value="0">
+      @for (faq of faqs(); track faq.id; let i = $index) {
+        <p-accordion-panel [value]="'' + i">
+          <p-accordion-header>{{ faq.question }}</p-accordion-header>
+          <p-accordion-content>
+            <p>{{ faq.answer }}</p>
+            <small>{{ faq.category }}</small>
+          </p-accordion-content>
+        </p-accordion-panel>
+      }
+    </p-accordion>
+  }
+</section>

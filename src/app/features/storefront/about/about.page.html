@@ -1,0 +1,33 @@
+@if (about(); as content) {
+  <div class="about-hero">
+    <div class="container animate-rise">
+      <p class="section__eyebrow">About PAULA</p>
+      <h1>{{ content.title }}</h1>
+      <p>{{ content.subtitle }}</p>
+    </div>
+  </div>
+
+  <section class="container section about-grid">
+    <div>
+      <h2 class="section__title">Our focus</h2>
+      @for (paragraph of content.body; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+      <div class="about-actions">
+        @for (cta of content.ctas; track cta.label; let i = $index) {
+          <a
+            [routerLink]="cta.path"
+            [queryParams]="cta.query || null"
+            class="btn"
+            [class.btn--ghost]="i > 0"
+          >
+            {{ cta.label }}
+          </a>
+        }
+      </div>
+    </div>
+    <div class="about-visual" [ngStyle]="visualStyle()" aria-hidden="true"></div>
+  </section>
+} @else {
+  <app-loading-state message="Loading about..." />
+}

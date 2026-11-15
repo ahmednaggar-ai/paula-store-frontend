@@ -1,0 +1,62 @@
+.skel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.skel__media {
+  aspect-ratio: 4 / 5;
+  background: var(--paula-surface);
+  border: 1px solid var(--paula-border);
+}
+
+.skel__body {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.skel__line {
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--paula-surface-2);
+}
+
+.skel__line--sm {
+  width: 34%;
+  height: 0.55rem;
+}
+
+.skel__line--lg {
+  width: 78%;
+  height: 0.95rem;
+}
+
+.skel__line--md {
+  width: 42%;
+  height: 0.7rem;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--paula-surface) 0%,
+    var(--paula-surface-2) 45%,
+    var(--paula-surface) 90%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.25s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}

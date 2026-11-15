@@ -1,0 +1,42 @@
+<p-toast />
+
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Configuration</p>
+    <h1>Settings</h1>
+  </div>
+</div>
+
+<div class="layout">
+  <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+    <h2>Store preferences</h2>
+    <div class="field">
+      <label for="storeName">Store name</label>
+      <input id="storeName" formControlName="storeName" />
+    </div>
+    <div class="field">
+      <label for="supportEmail">Support email</label>
+      <input id="supportEmail" type="email" formControlName="supportEmail" />
+    </div>
+    <div class="field">
+      <label for="freeShippingThreshold">Free shipping threshold ($)</label>
+      <input id="freeShippingThreshold" type="number" formControlName="freeShippingThreshold" />
+    </div>
+    <div class="field">
+      <label for="lowStockThreshold">Low-stock threshold</label>
+      <input id="lowStockThreshold" type="number" formControlName="lowStockThreshold" />
+    </div>
+    <button class="btn" type="submit">Save preferences</button>
+  </form>
+
+  <section class="panel">
+    <h2>Environment</h2>
+    <p>API URL: <code>{{ env.apiUrl }}</code></p>
+    <p>Mock API: <strong>{{ env.useMockApi ? 'Enabled' : 'Disabled' }}</strong></p>
+    <p>Signed in as: {{ user()?.email }}</p>
+    <p class="note">
+      Flip <code>environment.useMockApi</code> to <code>false</code> when the Nest backend is ready.
+      Services already call the same REST shapes via HttpClient.
+    </p>
+  </section>
+</div>

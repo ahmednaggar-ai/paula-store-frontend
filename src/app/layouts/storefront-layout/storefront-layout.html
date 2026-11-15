@@ -1,0 +1,142 @@
+<div class="store" [class.store--nav-open]="mobileOpen()">
+  <header class="header">
+    <div class="container header__inner">
+      <a routerLink="/" class="brand" aria-label="{{ site()?.brandName || 'PAULA' }} home">
+        <span class="brand__mark">{{ site()?.brandName || 'PAULA' }}</span>
+        <span class="brand__tag">{{ site()?.brandTag || 'Motorcycle Apparel' }}</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        @for (category of navCategories(); track category.id) {
+          <a
+            routerLink="/shop"
+            [queryParams]="{ category: category.slug }"
+            routerLinkActive="is-active"
+          >
+            {{ category.name }}
+          </a>
+        }
+        @for (link of navigation()?.primary ?? []; track link.path + link.label) {
+          @if (link.path !== '/') {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/shop' }"
+            >
+              {{ link.label }}
+            </a>
+          }
+        }
+      </nav>
+
+      <div class="header__actions">
+        <a routerLink="/cart" class="cart-link" aria-label="Cart">
+          <svg
+            class="cart-link__icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M7.5 8.25V7.2A4.5 4.5 0 0 1 12 2.7a4.5 4.5 0 0 1 4.5 4.5v1.05"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M5.4 8.25h13.2l-.78 10.14A2.25 2.25 0 0 1 15.58 20.4H8.42a2.25 2.25 0 0 1-2.24-2.01L5.4 8.25Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9.75 11.4v3.9M14.25 11.4v3.9"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          @if (cartCount() > 0) {
+            <span class="cart-link__count">{{ cartCount() }}</span>
+          }
+        </a>
+        <button type="button" class="menu-toggle" (click)="toggleMobile()" aria-label="Toggle menu">
+          <i class="pi" [class.pi-bars]="!mobileOpen()" [class.pi-times]="mobileOpen()"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" [class.is-open]="mobileOpen()">
+    <a routerLink="/" (click)="toggleMobile()">Home</a>
+    @for (category of navCategories(); track category.id) {
+      <a
+        routerLink="/shop"
+        [queryParams]="{ category: category.slug }"
+        (click)="toggleMobile()"
+      >
+        {{ category.name }}
+      </a>
+    }
+    @for (link of navigation()?.primary ?? []; track link.path + link.label) {
+      @if (link.path !== '/') {
+        <a [routerLink]="link.path" (click)="toggleMobile()">{{ link.label }}</a>
+      }
+    }
+    @for (link of navigation()?.mobileExtra ?? []; track link.path + link.label) {
+      <a [routerLink]="link.path" (click)="toggleMobile()">{{ link.label }}</a>
+    }
+  </div>
+
+  <main class="main">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="brand__mark">{{ site()?.brandName || 'PAULA' }}</p>
+        <p class="footer__copy">
+          {{ site()?.footerCopy || 'Motorcycle apparel built for the ride.' }}
+        </p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        @for (category of navCategories(); track category.id) {
+          <a routerLink="/shop" [queryParams]="{ category: category.slug }">{{ category.name }}</a>
+        }
+        <a routerLink="/shop">Shop All</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/faq">FAQ</a>
+        <a routerLink="/track-order">Track Order</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a routerLink="/contact">Contact</a>
+        @if (site()?.supportEmail; as email) {
+          <a [href]="'mailto:' + email">{{ email }}</a>
+        }
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <form [formGroup]="newsletterForm" (ngSubmit)="submitNewsletter()" class="newsletter">
+          <input type="email" formControlName="email" placeholder="Email address" aria-label="Email" />
+          <button class="btn" type="submit">Join</button>
+        </form>
+        @if (newsletterMessage()) {
+          <p class="newsletter__msg">{{ newsletterMessage() }}</p>
+        }
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© {{ year }} {{ site()?.brandName || 'PAULA' }}. All rights reserved.</span>
+      @if (site()?.builtBy; as builtBy) {
+        <span class="built-by">Built by {{ builtBy }}</span>
+      }
+      <a routerLink="/admin/login">Admin</a>
+    </div>
+  </footer>
+</div>

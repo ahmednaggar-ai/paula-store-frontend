@@ -1,0 +1,92 @@
+<div class="dash-head">
+  <div>
+    <p class="section__eyebrow">Overview</p>
+    <h1>Dashboard</h1>
+  </div>
+</div>
+
+@if (loading()) {
+  <app-loading-state />
+} @else if (data(); as d) {
+  <section class="stats">
+    <article>
+      <span>Products</span>
+      <strong>{{ d.statistics.totalProducts }}</strong>
+    </article>
+    <article>
+      <span>Orders</span>
+      <strong>{{ d.statistics.totalOrders }}</strong>
+      <small>+{{ d.statistics.ordersChangePercent }}%</small>
+    </article>
+    <article>
+      <span>Revenue</span>
+      <strong>{{ d.statistics.totalRevenue | currency }}</strong>
+      <small>+{{ d.statistics.revenueChangePercent }}%</small>
+    </article>
+    <article>
+      <span>Customers</span>
+      <strong>{{ d.statistics.totalCustomers }}</strong>
+    </article>
+  </section>
+
+  <section class="panels">
+    <article class="panel chart-panel">
+      <h2>Sales overview</h2>
+      @if (chartData(); as chart) {
+        <p-chart type="line" [data]="chart" [options]="chartOptions" [style]="{ height: '280px' }" />
+      }
+    </article>
+
+    <article class="panel">
+      <div class="panel__head">
+        <h2>Low stock</h2>
+        <a routerLink="/admin/products">Manage</a>
+      </div>
+      <div class="list">
+        @for (product of d.lowStockProducts; track product.id) {
+          <div class="list__row">
+            <img [src]="product.images[0]" [alt]="product.name" />
+            <div>
+              <strong>{{ product.name }}</strong>
+              <p>{{ product.sku }}</p>
+            </div>
+            <span class="warn">{{ product.stock }} left</span>
+          </div>
+        } @empty {
+          <p class="muted">No low-stock items.</p>
+        }
+      </div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel__head">
+      <h2>Recent orders</h2>
+      <a routerLink="/admin/orders">View all</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of d.recentOrders; track order.id) {
+            <tr>
+              <td><a [routerLink]="['/admin/orders', order.id]">{{ order.orderNumber }}</a></td>
+              <td>{{ order.customerName }}</td>
+              <td><span class="status-pill" [class]="'status-pill--' + order.status">{{ order.status | titlecase }}</span></td>
+              <td>{{ order.total | currency }}</td>
+              <td>{{ order.createdAt | date: 'mediumDate' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

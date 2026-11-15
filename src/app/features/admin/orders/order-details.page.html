@@ -1,0 +1,68 @@
+<p-toast />
+
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Order detail</p>
+    <h1>{{ order()?.orderNumber || 'Order' }}</h1>
+  </div>
+  <a routerLink="/admin/orders" class="btn btn--ghost">Back</a>
+</div>
+
+@if (loading()) {
+  <app-loading-state />
+} @else if (order(); as o) {
+  <div class="layout">
+    <section class="panel">
+      <h2>Items</h2>
+      @for (item of o.items; track item.productId + item.size + item.color) {
+        <div class="line">
+          <img [src]="item.image" [alt]="item.name" />
+          <div>
+            <strong>{{ item.name }}</strong>
+            <p>{{ item.size }} · {{ item.color }} × {{ item.quantity }}</p>
+          </div>
+          <span>{{ item.unitPrice | currency }}</span>
+        </div>
+      }
+      <div class="totals">
+        <div><span>Subtotal</span><span>{{ o.subtotal | currency }}</span></div>
+        <div><span>Discount</span><span>-{{ o.discount | currency }}</span></div>
+        <div><span>Shipping</span><span>{{ o.shipping | currency }}</span></div>
+        <div class="totals__grand"><span>Total</span><strong>{{ o.total | currency }}</strong></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>Status</h2>
+        <form [formGroup]="statusForm" (ngSubmit)="updateStatus()">
+          <select formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status | titlecase }}</option>
+            }
+          </select>
+          <button class="btn" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Updating...' : 'Update status' }}
+          </button>
+        </form>
+        <p class="meta">Updated {{ o.updatedAt | date: 'medium' }}</p>
+        @if (o.trackingNumber) {
+          <p class="meta">Tracking: {{ o.trackingNumber }}</p>
+        }
+      </section>
+
+      <section class="panel">
+        <h2>Customer</h2>
+        <p>{{ o.customerName }}</p>
+        <p>{{ o.customerEmail }}</p>
+        <p>{{ o.shippingAddress.phone }}</p>
+        <p>
+          {{ o.shippingAddress.addressLine1 }}<br />
+          {{ o.shippingAddress.city }}, {{ o.shippingAddress.state }} {{ o.shippingAddress.postalCode }}<br />
+          {{ o.shippingAddress.country }}
+        </p>
+        <p>Payment: {{ o.paymentMethod | titlecase }}</p>
+      </section>
+    </aside>
+  </div>
+}

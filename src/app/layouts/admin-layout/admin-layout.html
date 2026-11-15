@@ -1,0 +1,47 @@
+<div class="admin" [class.admin--sidebar-open]="sidebarOpen()">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span>PAULA</span>
+      <small>Admin</small>
+    </div>
+    <nav>
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+        >
+          <i class="pi" [class]="link.icon"></i>
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+    <a routerLink="/" class="sidebar__storefront">
+      <i class="pi pi-external-link"></i>
+      View storefront
+    </a>
+  </aside>
+
+  <div class="admin__main">
+    <header class="admin-header">
+      <button type="button" class="icon-btn" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+        <i class="pi pi-bars"></i>
+      </button>
+      <div class="admin-header__right">
+        @if (user(); as u) {
+          <div class="admin-user">
+            <img [src]="u.avatarUrl" [alt]="u.fullName" />
+            <div>
+              <strong>{{ u.fullName }}</strong>
+              <span>{{ u.role }}</span>
+            </div>
+          </div>
+        }
+        <button type="button" class="btn btn--ghost" (click)="logout()">Logout</button>
+      </div>
+    </header>
+    <div class="admin__content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

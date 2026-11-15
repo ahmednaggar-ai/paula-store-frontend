@@ -1,0 +1,144 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.form-panel {
+  border: 1px solid #243041;
+  background: var(--paula-admin-surface);
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.block h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.block__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  border: 1px solid #243041;
+  background: transparent;
+  color: #fff;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+.chip.is-active {
+  border-color: var(--paula-accent);
+  color: var(--paula-accent);
+}
+
+.inline-grid {
+  display: grid;
+  grid-template-columns: 1fr 140px auto;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  align-items: center;
+}
+
+.image-row {
+  grid-template-columns: 1fr 54px auto;
+}
+
+.image-row img {
+  width: 54px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid #243041;
+}
+
+.inline-grid input {
+  min-height: 42px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #243041;
+  background: #10141a;
+  color: #fff;
+}
+
+.linkish {
+  border: 0;
+  background: transparent;
+  color: var(--paula-danger);
+  cursor: pointer;
+}
+
+.flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.flags label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #cfcfcf;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.upload {
+  cursor: pointer;
+}
+
+.upload.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hint {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--paula-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .form-grid,
+  .inline-grid,
+  .image-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,159 @@
+@if (landing(); as content) {
+  <section class="hero" [ngStyle]="heroStyle()">
+    <img
+      class="hero__fill"
+      [src]="content.hero.desktopImage"
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+    />
+    <img
+      class="hero__media hero__media--desktop"
+      [src]="content.hero.desktopImage"
+      alt=""
+      decoding="async"
+      fetchpriority="high"
+    />
+
+    <div class="container hero__copy">
+      <div class="hero__copy-text">
+        <h1>{{ content.hero.title }}</h1>
+        <p class="hero__tagline">{{ content.hero.tagline }}</p>
+        <p class="hero__pillars">{{ content.hero.pillars }}</p>
+      </div>
+      <div class="hero__actions">
+        <a
+          class="btn"
+          [routerLink]="content.hero.primaryCta.path"
+          [queryParams]="content.hero.primaryCta.query || null"
+        >
+          {{ content.hero.primaryCta.label }}
+        </a>
+        <a
+          class="btn btn--ghost"
+          [routerLink]="content.hero.secondaryCta.path"
+          [queryParams]="content.hero.secondaryCta.query || null"
+        >
+          {{ content.hero.secondaryCta.label }}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section__eyebrow">{{ content.categorySection.eyebrow }}</p>
+          <h2 class="section__title">{{ content.categorySection.title }}</h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        @for (category of categories(); track category.id) {
+          <a class="category-card" [routerLink]="['/shop']" [queryParams]="{ category: category.slug }">
+            <img [src]="category.image" [alt]="category.name" />
+            <div>
+              <h3>{{ category.name }}</h3>
+              <p>{{ category.productCount }} products</p>
+            </div>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (loading()) {
+    <app-loading-state message="Loading the latest drops..." />
+  } @else {
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section__eyebrow">{{ content.sections.featured.eyebrow }}</p>
+            <h2 class="section__title">{{ content.sections.featured.title }}</h2>
+          </div>
+          <a class="btn btn--ghost" routerLink="/shop">View all</a>
+        </div>
+        @if (featured().length) {
+          <div class="grid-products">
+            @for (product of featured(); track product.id) {
+              <app-product-card [product]="product" />
+            }
+          </div>
+        } @else {
+          <app-empty-state title="No featured products" />
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section__eyebrow">{{ content.sections.newArrivals.eyebrow }}</p>
+            <h2 class="section__title">{{ content.sections.newArrivals.title }}</h2>
+          </div>
+        </div>
+        <div class="grid-products">
+          @for (product of newArrivals(); track product.id) {
+            <app-product-card [product]="product" />
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band">
+      <div class="container story">
+        <div>
+          <p class="section__eyebrow">{{ content.story.eyebrow }}</p>
+          <h2 class="section__title">{{ content.story.title }}</h2>
+          <p class="section__lead">{{ content.story.lead }}</p>
+          <a
+            class="btn"
+            [routerLink]="content.story.cta.path"
+            [queryParams]="content.story.cta.query || null"
+          >
+            {{ content.story.cta.label }}
+          </a>
+        </div>
+        <div class="story__visual" [ngStyle]="storyStyle()" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section__eyebrow">{{ content.sections.bestSellers.eyebrow }}</p>
+            <h2 class="section__title">{{ content.sections.bestSellers.title }}</h2>
+          </div>
+        </div>
+        <div class="grid-products">
+          @for (product of bestSellers(); track product.id) {
+            <app-product-card [product]="product" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="section">
+    <div class="container">
+      <p class="section__eyebrow">{{ content.sections.testimonials.eyebrow }}</p>
+      <h2 class="section__title">{{ content.sections.testimonials.title }}</h2>
+      <div class="testimonials">
+        @for (item of content.testimonials; track item.name) {
+          <blockquote>
+            <p>“{{ item.quote }}”</p>
+            <footer>
+              <strong>{{ item.name }}</strong>
+              <span>{{ item.role }}</span>
+            </footer>
+          </blockquote>
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <app-loading-state message="Loading storefront..." />
+}

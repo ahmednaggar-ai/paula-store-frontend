@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  color: #f5f5f5;
+  font-family: var(--font-body);
+}
+
+:host.is-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overscroll-behavior: none;
+  padding:
+    max(1.5rem, env(safe-area-inset-top, 0px))
+    max(1.5rem, env(safe-area-inset-right, 0px))
+    max(1.5rem, env(safe-area-inset-bottom, 0px))
+    max(1.5rem, env(safe-area-inset-left, 0px));
+}
+
+/* First load / page navigation — solid cover */
+:host.is-overlay.is-full {
+  overflow: hidden;
+  touch-action: none;
+  background:
+    radial-gradient(ellipse 55% 48% at 50% 42%, #2a221c 0%, #161210 42%, #0a0a0a 78%),
+    #0a0a0a;
+}
+
+/* Filters / in-page actions — light veil, content stays visible */
+:host.is-overlay.is-soft {
+  background: rgba(10, 10, 10, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+
+:host.is-soft .loader {
+  width: min(70vw, 220px);
+  gap: 0.75rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border: 1px solid rgba(245, 245, 245, 0.08);
+  background: rgba(18, 16, 14, 0.78);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+:host.is-soft .loader__art {
+  width: min(42vw, 120px);
+}
+
+:host.is-soft .loader__wordmark {
+  font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+}
+
+:host.is-soft .loader__tag,
+:host.is-soft .loader__status {
+  font-size: 0.65rem;
+}
+
+.loader {
+  width: min(88vw, 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+  text-align: center;
+  animation: loaderEnter 280ms ease-out both;
+}
+
+.loader__art {
+  position: relative;
+  width: min(68vw, 200px);
+  aspect-ratio: 1;
+}
+
+.loader__art-shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+  -webkit-mask-image: var(--loader-mark);
+  mask-image: var(--loader-mark);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.loader__art-shape--base {
+  background-color: rgba(245, 245, 245, 0.18);
+}
+
+.loader__art-shape--reveal {
+  background: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #f5f5f5 55%,
+    rgba(232, 93, 4, 0.85) 120%
+  );
+  clip-path: inset(0 100% 0 0);
+  animation: artReveal 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+}
+
+.loader__brand {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.loader__wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.loader__tag {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.55);
+}
+
+.loader__rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 245, 245, 0.22),
+    transparent
+  );
+}
+
+.loader__status {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 245, 0.5);
+  animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loaderEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes artReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  45%,
+  55% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation: none;
+  }
+
+  .loader__art-shape--reveal,
+  .loader__status {
+    animation: none;
+  }
+
+  .loader__art-shape--reveal {
+    clip-path: none;
+  }
+
+  .loader__art-shape--base {
+    opacity: 0;
+  }
+
+  .loader__status {
+    opacity: 1;
+  }
+}

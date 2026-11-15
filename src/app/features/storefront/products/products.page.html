@@ -1,0 +1,91 @@
+<div class="container page-hero">
+  <h1>Shop</h1>
+  <p>Motorcycle hoodies, short &amp; long sleeve tees, pants, and helmet-ready masks.</p>
+</div>
+
+<section class="container shop">
+  <aside class="filters" [formGroup]="filtersForm">
+    <div class="filters__head">
+      <h2>Filters</h2>
+      <button type="button" class="linkish" (click)="clearFilters()">Clear</button>
+    </div>
+
+    <div class="field">
+      <label for="search">Search</label>
+      <input id="search" type="search" formControlName="search" placeholder="Search products" />
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categorySlug">
+        <option value="">All</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.slug">{{ category.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Price</label>
+      <p-slider
+        formControlName="price"
+        [range]="true"
+        [min]="priceBounds().min"
+        [max]="priceBounds().max"
+        [step]="priceBounds().step"
+      />
+      <div class="price-labels">
+        <span>{{ filtersForm.controls.price.value[0] | currency }}</span>
+        <span>{{ filtersForm.controls.price.value[1] | currency }}</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Size</label>
+      <div class="chip-row">
+        @for (size of availableSizes(); track size) {
+          <button
+            type="button"
+            class="chip"
+            [class.is-active]="filtersForm.controls.sizes.value.includes(size)"
+            (click)="toggleSize(size)"
+          >
+            {{ size }}
+          </button>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <div class="shop__main">
+    <div class="shop__toolbar" [formGroup]="filtersForm">
+      <p>{{ resultLabel() }}</p>
+      <p-select
+        formControlName="sort"
+        [options]="sortOptions()"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Sort"
+        styleClass="sort-select"
+      />
+    </div>
+
+    @if (loading()) {
+      <div class="grid-products" aria-busy="true" aria-label="Loading products">
+        @for (slot of skeletonSlots; track slot) {
+          <app-product-card-skeleton />
+        }
+      </div>
+    } @else if (!products().length) {
+      <app-empty-state title="No products found" message="Try clearing filters or searching another term.">
+        <button type="button" class="btn" (click)="clearFilters()">Reset filters</button>
+      </app-empty-state>
+    } @else {
+      <div class="grid-products">
+        @for (product of products(); track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  </div>
+</section>

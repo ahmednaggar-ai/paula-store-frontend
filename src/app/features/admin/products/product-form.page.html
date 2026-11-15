@@ -1,0 +1,156 @@
+<p-toast />
+
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Catalog</p>
+    <h1>{{ isEdit() ? 'Edit product' : 'Create product' }}</h1>
+  </div>
+  <a routerLink="/admin/products" class="btn btn--ghost">Back</a>
+</div>
+
+@if (loading()) {
+  <app-loading-state />
+} @else {
+  <form class="form-panel" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" />
+      </div>
+      <div class="field">
+        <label for="sku">SKU</label>
+        <input id="sku" formControlName="sku" />
+      </div>
+      <div class="field">
+        <label for="categoryId">Category</label>
+        <select id="categoryId" formControlName="categoryId">
+          @for (category of categories(); track category.id) {
+            <option [value]="category.id">{{ category.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="price">Price</label>
+        <input id="price" type="number" formControlName="price" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="discountPercent">Discount %</label>
+        <input id="discountPercent" type="number" formControlName="discountPercent" min="0" max="90" />
+      </div>
+      <div class="field">
+        <label for="stock">Stock</label>
+        <input id="stock" type="number" formControlName="stock" min="0" />
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          @for (status of statusOptions; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="shortDescription">Short description</label>
+        <input id="shortDescription" formControlName="shortDescription" />
+      </div>
+      <div class="field field--full">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description"></textarea>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Sizes</h2>
+      <div class="chip-row">
+        @for (size of sizeOptions; track size) {
+          <button
+            type="button"
+            class="chip"
+            [class.is-active]="form.controls.sizes.value.includes(size)"
+            (click)="toggleSize(size)"
+          >
+            {{ size }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="block" formArrayName="colors">
+      <div class="block__head">
+        <h2>Colors</h2>
+        <button type="button" class="btn btn--ghost" (click)="addColor()">Add color</button>
+      </div>
+      @for (color of colors.controls; track $index; let i = $index) {
+        <div class="inline-grid" [formGroupName]="i">
+          <input formControlName="name" placeholder="Color name" />
+          <input formControlName="hex" placeholder="#000000" />
+          <button type="button" class="linkish" (click)="removeColor(i)">Remove</button>
+        </div>
+      }
+    </div>
+
+    <div class="block" formArrayName="images">
+      <div class="block__head">
+        <h2>Images</h2>
+        <div class="block__actions">
+          <label class="btn btn--ghost upload" [class.is-disabled]="uploadingImages() || filledSlots()">
+            {{ uploadingImages() ? 'Uploading...' : 'Upload images' }}
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+              hidden
+              [disabled]="uploadingImages()"
+              (change)="onImageFilesSelected($event)"
+            />
+          </label>
+          <button type="button" class="btn btn--ghost" (click)="addImage()" [disabled]="images.length >= maxImages">
+            Add URL
+          </button>
+        </div>
+      </div>
+      <p class="hint">Maximum {{ maxImages }} images per product.</p>
+      @for (image of images.controls; track $index; let i = $index) {
+        <div class="inline-grid image-row">
+          <input [formControlName]="i" placeholder="https://..." />
+          @if (image.value) {
+            <img [src]="image.value" alt="Preview" />
+          }
+          <button type="button" class="linkish" (click)="removeImage(i)">Remove</button>
+        </div>
+      }
+    </div>
+
+    <div class="block">
+      <h2>Flags</h2>
+      <div class="flags">
+        <label><input type="checkbox" formControlName="visible" /> Visible</label>
+        <label><input type="checkbox" formControlName="featured" /> Featured</label>
+        <label><input type="checkbox" formControlName="bestSeller" /> Best seller</label>
+        <label><input type="checkbox" formControlName="isNew" /> New arrival</label>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Specs</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="specsMaterial">Material</label>
+          <input id="specsMaterial" formControlName="specsMaterial" />
+        </div>
+        <div class="field">
+          <label for="specsFit">Fit</label>
+          <input id="specsFit" formControlName="specsFit" />
+        </div>
+        <div class="field">
+          <label for="specsCare">Care</label>
+          <input id="specsCare" formControlName="specsCare" />
+        </div>
+      </div>
+    </div>
+
+    <button class="btn" type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : isEdit() ? 'Update product' : 'Create product' }}
+    </button>
+  </form>
+}

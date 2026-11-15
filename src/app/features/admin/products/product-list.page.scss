@@ -1,0 +1,81 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.page-head h1 {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar input,
+.toolbar select {
+  min-height: 42px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #243041;
+  background: #12161c;
+  color: #fff;
+}
+
+.panel {
+  border: 1px solid #243041;
+  background: var(--paula-admin-surface);
+  padding: 0.5rem;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.product-cell img {
+  width: 42px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.product-cell p,
+.muted {
+  margin: 0.15rem 0 0;
+  color: var(--paula-muted);
+  font-size: 0.8rem;
+}
+
+.warn {
+  color: var(--paula-warning);
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.actions a,
+.actions button {
+  border: 0;
+  background: transparent;
+  color: var(--paula-accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.actions button {
+  color: var(--paula-danger);
+}
+
+@media (max-width: 700px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+}

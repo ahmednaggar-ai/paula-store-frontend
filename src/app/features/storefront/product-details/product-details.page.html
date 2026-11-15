@@ -1,0 +1,236 @@
+<p-toast />
+
+@if (loading()) {
+  <section class="container details details--skeleton" aria-busy="true" aria-label="Loading product">
+    <div class="gallery">
+      <div class="skel-block skel-block--main shimmer"></div>
+      <div class="gallery__thumbs">
+        @for (slot of relatedSlots; track slot) {
+          <div class="skel-block skel-block--thumb shimmer"></div>
+        }
+      </div>
+    </div>
+    <div class="info info--skeleton">
+      <div class="skel-line skel-line--eyebrow shimmer"></div>
+      <div class="skel-line skel-line--title shimmer"></div>
+      <div class="skel-line skel-line--price shimmer"></div>
+      <div class="skel-line skel-line--text shimmer"></div>
+      <div class="skel-line skel-line--text skel-line--short shimmer"></div>
+      <div class="skel-line skel-line--stock shimmer"></div>
+      <div class="skel-chips">
+        @for (slot of [1, 2, 3, 4, 5]; track slot) {
+          <div class="skel-chip shimmer"></div>
+        }
+      </div>
+      <div class="skel-chips">
+        @for (slot of [1, 2, 3]; track slot) {
+          <div class="skel-chip skel-chip--wide shimmer"></div>
+        }
+      </div>
+      <div class="skel-block skel-block--btn shimmer"></div>
+      <div class="skel-line skel-line--text shimmer"></div>
+      <div class="skel-line skel-line--text skel-line--short shimmer"></div>
+    </div>
+  </section>
+
+  <section class="container section" aria-busy="true" aria-label="Loading related products">
+    <div class="skel-line skel-line--eyebrow shimmer"></div>
+    <div class="skel-line skel-line--title shimmer" style="margin-bottom: 1.25rem"></div>
+    <div class="grid-products">
+      @for (slot of relatedSlots; track slot) {
+        <app-product-card-skeleton />
+      }
+    </div>
+  </section>
+} @else if (error()) {
+  <div class="container section">
+    <app-empty-state [title]="error()" message="The product may have been removed.">
+      <a routerLink="/shop" class="btn">Back to shop</a>
+    </app-empty-state>
+  </div>
+} @else if (product(); as p) {
+  <section class="container details">
+    <div class="gallery">
+      <button
+        type="button"
+        class="gallery__main"
+        [class.is-zoomable]="hasGalleryOverflow()"
+        (click)="hasGalleryOverflow() ? openGallery(activeImage()) : null"
+        [attr.aria-label]="hasGalleryOverflow() ? 'Open image gallery' : p.name"
+      >
+        <img [src]="p.images[activeImage()]" [alt]="p.name" />
+      </button>
+
+      <div class="gallery__strip" [class.has-overflow]="hasGalleryOverflow()">
+        @if (imageCount() > 1) {
+          <button type="button" class="gallery__arrow gallery__arrow--prev" (click)="stripPrev()" aria-label="Previous photo">
+            ‹
+          </button>
+        }
+        <div class="gallery__thumbs">
+          @for (i of thumbIndexes(); track i) {
+            <button
+              type="button"
+              [class.is-active]="activeImage() === i"
+              (click)="selectImage(i)"
+            >
+              <img [src]="p.images[i]" [alt]="p.name + ' view ' + (i + 1)" />
+            </button>
+          }
+          @if (hasGalleryOverflow()) {
+            <button
+              type="button"
+              class="gallery__view"
+              (click)="openGallery(activeImage())"
+              [attr.aria-label]="'View all ' + imageCount() + ' photos'"
+            >
+              <img [src]="p.images[morePreviewIndex()]" [alt]="" aria-hidden="true" />
+              <span class="gallery__view-label">
+                <strong>More</strong>
+                <small>+{{ extraImageCount() }}</small>
+              </span>
+            </button>
+          }
+        </div>
+        @if (imageCount() > 1) {
+          <button type="button" class="gallery__arrow gallery__arrow--next" (click)="stripNext()" aria-label="Next photo">
+            ›
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="info">
+      <p class="section__eyebrow">{{ p.categorySlug }}</p>
+      <h1>{{ p.name }}</h1>
+      <div class="info__price">
+        <strong>{{ p.price | price: p.discountPercent }}</strong>
+        @if (p.discountPercent > 0) {
+          <span>{{ p.price | currency }}</span>
+          <em>-{{ p.discountPercent }}%</em>
+        }
+      </div>
+      <p class="info__desc">{{ p.description }}</p>
+      <p class="info__stock" [class.is-out]="p.stock === 0">
+        {{ p.stock === 0 ? 'Sold out' : p.stock <= 10 ? 'Low stock — ' + p.stock + ' left' : 'In stock' }}
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="addToCart()" class="buy">
+        <div class="field">
+          <label>Size</label>
+          <div class="chip-row">
+            @for (size of allSizes; track size) {
+              <label
+                class="chip"
+                [class.is-active]="form.controls.size.value === size"
+                [class.is-disabled]="!isSizeAvailable(size, p)"
+              >
+                <input
+                  type="radio"
+                  formControlName="size"
+                  [value]="size"
+                  [disabled]="!isSizeAvailable(size, p)"
+                />
+                {{ size }}
+              </label>
+            }
+          </div>
+          @if (form.controls.size.touched && form.controls.size.invalid) {
+            <span class="field__error">Select a size</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Color</label>
+          <div class="chip-row">
+            @for (color of p.colors; track color.name) {
+              <label class="chip chip--color" [class.is-active]="form.controls.color.value === color.name">
+                <input type="radio" formControlName="color" [value]="color.name" />
+                <span class="swatch" [style.background]="color.hex"></span>
+                {{ color.name }}
+              </label>
+            }
+          </div>
+        </div>
+
+        <div class="field field--qty">
+          <label for="qty">Quantity</label>
+          <input id="qty" type="number" min="1" [max]="p.stock || 1" formControlName="quantity" />
+        </div>
+
+        <button class="btn btn--block" type="submit" [disabled]="p.stock === 0">Add to cart</button>
+      </form>
+
+      <div class="specs">
+        <h2>Specifications</h2>
+        <dl>
+          @for (entry of p.specs | keyvalue; track entry.key) {
+            <div>
+              <dt>{{ entry.key }}</dt>
+              <dd>{{ entry.value }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <p-dialog
+    [header]="p.name"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [dismissableMask]="true"
+    [style]="{ width: 'min(92vw, 920px)' }"
+    [contentStyle]="{ padding: '0', overflow: 'hidden' }"
+    styleClass="gallery-dialog"
+    [visible]="galleryOpen()"
+    (visibleChange)="onGalleryVisibleChange($event)"
+  >
+    <div class="lightbox" role="dialog" aria-label="Product image slider">
+      <button type="button" class="lightbox__nav lightbox__nav--prev" (click)="lightboxPrev()" aria-label="Previous image">
+        ‹
+      </button>
+      <div class="lightbox__stage">
+        <img [src]="p.images[lightboxIndex()]" [alt]="p.name + ' photo ' + (lightboxIndex() + 1)" />
+      </div>
+      <button type="button" class="lightbox__nav lightbox__nav--next" (click)="lightboxNext()" aria-label="Next image">
+        ›
+      </button>
+      <p class="lightbox__counter">{{ lightboxIndex() + 1 }} / {{ imageCount() }}</p>
+      <div class="lightbox__dots" role="tablist" aria-label="Image slides">
+        @for (image of p.images; track image; let i = $index) {
+          <button
+            type="button"
+            class="lightbox__dot"
+            role="tab"
+            [class.is-active]="lightboxIndex() === i"
+            [attr.aria-selected]="lightboxIndex() === i"
+            (click)="lightboxIndex.set(i)"
+            [attr.aria-label]="'Go to image ' + (i + 1)"
+          ></button>
+        }
+      </div>
+    </div>
+  </p-dialog>
+
+  @if (relatedLoading() || related().length) {
+    <section class="container section">
+      <p class="section__eyebrow">Related</p>
+      <h2 class="section__title">You may also like</h2>
+      @if (relatedLoading()) {
+        <div class="grid-products" aria-busy="true" aria-label="Loading related products">
+          @for (slot of relatedSlots; track slot) {
+            <app-product-card-skeleton />
+          }
+        </div>
+      } @else {
+        <div class="grid-products">
+          @for (item of related(); track item.id) {
+            <app-product-card [product]="item" />
+          }
+        </div>
+      }
+    </section>
+  }
+}

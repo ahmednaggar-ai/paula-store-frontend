@@ -1,0 +1,72 @@
+<p-toast />
+<p-confirm-dialog />
+
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Catalog</p>
+    <h1>Categories</h1>
+  </div>
+</div>
+
+<div class="layout">
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <h2>{{ editingId() ? 'Edit category' : 'Create category' }}</h2>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" />
+    </div>
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" formControlName="description"></textarea>
+    </div>
+    <div class="field">
+      <label for="image">Image</label>
+      <input id="image" formControlName="image" placeholder="Image URL" />
+      <label class="btn btn--ghost upload">
+        {{ uploadingImage() ? 'Uploading...' : 'Upload image' }}
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          hidden
+          [disabled]="uploadingImage()"
+          (change)="onImageSelected($event)"
+        />
+      </label>
+      @if (form.controls.image.value) {
+        <img class="preview" [src]="form.controls.image.value" alt="Category preview" />
+      }
+    </div>
+    <div class="actions">
+      <button class="btn" type="submit" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : editingId() ? 'Update' : 'Create' }}
+      </button>
+      @if (editingId()) {
+        <button class="btn btn--ghost" type="button" (click)="resetForm()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  <div class="panel">
+    <h2>All categories</h2>
+    @if (loading()) {
+      <app-loading-state />
+    } @else {
+      <div class="list">
+        @for (category of categories(); track category.id) {
+          <article>
+            <img [src]="category.image" [alt]="category.name" />
+            <div>
+              <strong>{{ category.name }}</strong>
+              <p>{{ category.productCount }} products</p>
+              <a [routerLink]="['/shop']" [queryParams]="{ category: category.slug }">View products</a>
+            </div>
+            <div class="row-actions">
+              <button type="button" (click)="edit(category)">Edit</button>
+              <button type="button" class="danger" (click)="confirmDelete(category)">Delete</button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</div>

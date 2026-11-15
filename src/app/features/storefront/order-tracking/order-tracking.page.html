@@ -1,0 +1,50 @@
+<div class="container page-hero">
+  <h1>Track order</h1>
+  <p>Enter your order number and email to view status.</p>
+</div>
+
+<section class="container section tracking">
+  <form class="tracking__form" [formGroup]="form" (ngSubmit)="track()">
+    <div class="field">
+      <label for="orderNumber">Order number</label>
+      <input id="orderNumber" formControlName="orderNumber" placeholder="PAU-10042" />
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+    </div>
+    <button class="btn" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Searching...' : 'Track' }}
+    </button>
+    @if (error()) {
+      <p class="field__error">{{ error() }}</p>
+    }
+  </form>
+
+  @if (order(); as o) {
+    <article class="tracking__result">
+      <div class="tracking__head">
+        <div>
+          <p class="section__eyebrow">{{ o.orderNumber }}</p>
+          <h2>{{ o.status | titlecase }}</h2>
+        </div>
+        <p>Placed {{ o.createdAt | date: 'mediumDate' }}</p>
+      </div>
+      @if (o.trackingNumber) {
+        <p>Carrier tracking: <strong>{{ o.trackingNumber }}</strong></p>
+      }
+      <div class="tracking__items">
+        @for (item of o.items; track item.productId + item.size + item.color) {
+          <div class="line">
+            <img [src]="item.image" [alt]="item.name" />
+            <div>
+              <strong>{{ item.name }}</strong>
+              <p>{{ item.size }} · {{ item.color }} × {{ item.quantity }}</p>
+            </div>
+          </div>
+        }
+      </div>
+      <p class="total">Total {{ o.total | currency }}</p>
+    </article>
+  }
+</section>

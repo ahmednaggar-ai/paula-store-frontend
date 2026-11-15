@@ -1,0 +1,37 @@
+<div class="page-head">
+  <div>
+    <p class="section__eyebrow">Customer</p>
+    <h1>{{ customer()?.fullName || 'Customer' }}</h1>
+  </div>
+  <a routerLink="/admin/customers" class="btn btn--ghost">Back</a>
+</div>
+
+@if (loading()) {
+  <app-loading-state />
+} @else if (customer(); as c) {
+  <div class="layout">
+    <section class="panel">
+      <h2>Profile</h2>
+      <p>{{ c.email }}</p>
+      <p>{{ c.phone }}</p>
+      <p>Joined {{ c.createdAt | date: 'mediumDate' }}</p>
+      <p>{{ c.totalOrders }} orders · {{ c.totalSpent | currency }} spent</p>
+    </section>
+
+    <section class="panel">
+      <h2>Order history</h2>
+      @for (order of orders(); track order.id) {
+        <div class="order-row">
+          <div>
+            <a [routerLink]="['/admin/orders', order.id]">{{ order.orderNumber }}</a>
+            <p>{{ order.createdAt | date: 'mediumDate' }}</p>
+          </div>
+          <span class="status-pill" [class]="'status-pill--' + order.status">{{ order.status | titlecase }}</span>
+          <strong>{{ order.total | currency }}</strong>
+        </div>
+      } @empty {
+        <p class="muted">No orders for this customer yet.</p>
+      }
+    </section>
+  </div>
+}

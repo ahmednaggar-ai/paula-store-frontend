@@ -1,0 +1,51 @@
+<div class="container page-hero">
+  <h1>Cart</h1>
+  <p>Review your gear before checkout.</p>
+</div>
+
+<section class="container cart section">
+  @if (!items().length) {
+    <app-empty-state title="Your cart is empty" message="Add a hoodie or mask to get started.">
+      <a routerLink="/shop" class="btn">Shop now</a>
+    </app-empty-state>
+  } @else {
+    <div class="cart__grid">
+      <div class="cart__items">
+        @for (item of items(); track item.id) {
+          <article class="cart-item">
+            <a [routerLink]="['/shop', item.productId]" class="cart-item__media">
+              <img [src]="item.image" [alt]="item.name" />
+            </a>
+            <div class="cart-item__body">
+              <div class="cart-item__top">
+                <div>
+                  <h3><a [routerLink]="['/shop', item.productId]">{{ item.name }}</a></h3>
+                  <p>{{ item.size }} · {{ item.color }}</p>
+                </div>
+                <button type="button" class="linkish" (click)="remove(item.id)">Remove</button>
+              </div>
+              <div class="cart-item__bottom">
+                <div class="qty">
+                  <button type="button" (click)="updateQuantity(item.id, item.quantity - 1)" aria-label="Decrease">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button type="button" (click)="updateQuantity(item.id, item.quantity + 1)" aria-label="Increase">+</button>
+                </div>
+                <strong>{{ item.price | price: item.discountPercent }}</strong>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="summary__row"><span>Subtotal</span><span>{{ summary().subtotal | currency }}</span></div>
+        <div class="summary__row"><span>Discount</span><span>-{{ summary().discount | currency }}</span></div>
+        <div class="summary__row"><span>Shipping</span><span>{{ summary().shipping === 0 ? 'Free' : (summary().shipping | currency) }}</span></div>
+        <div class="summary__row summary__row--total"><span>Total</span><strong>{{ summary().total | currency }}</strong></div>
+        <a routerLink="/checkout" class="btn btn--block">Checkout</a>
+        <a routerLink="/shop" class="btn btn--ghost btn--block">Continue shopping</a>
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,111 @@
+<div class="container page-hero">
+  <h1>Checkout</h1>
+  <p>Secure checkout — payment processing is handled by the backend.</p>
+</div>
+
+<section class="container section checkout">
+  @if (successOrder(); as orderNumber) {
+    <div class="success">
+      <p class="section__eyebrow">Order placed</p>
+      <h2>Thanks for riding with PAULA</h2>
+      <p>Your order number is <strong>{{ orderNumber }}</strong>.</p>
+      <div class="success__actions">
+        <button type="button" class="btn" (click)="goTrack()">Track order</button>
+        <a routerLink="/shop" class="btn btn--ghost">Continue shopping</a>
+      </div>
+    </div>
+  } @else if (!items().length) {
+    <app-empty-state title="Nothing to checkout" message="Your cart is empty.">
+      <a routerLink="/shop" class="btn">Browse products</a>
+    </app-empty-state>
+  } @else {
+    <form class="checkout__grid" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="checkout__form">
+        <h2>Shipping details</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" formControlName="fullName" />
+            @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+              <span class="field__error">Name is required</span>
+            }
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" />
+            @if (form.controls.email.touched && form.controls.email.invalid) {
+              <span class="field__error">Valid email required</span>
+            }
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" formControlName="phone" />
+          </div>
+          <div class="field field--full">
+            <label for="addressLine1">Address</label>
+            <input id="addressLine1" formControlName="addressLine1" />
+          </div>
+          <div class="field field--full">
+            <label for="addressLine2">Apartment, suite (optional)</label>
+            <input id="addressLine2" formControlName="addressLine2" />
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" formControlName="city" />
+          </div>
+          <div class="field">
+            <label for="state">State / Region</label>
+            <input id="state" formControlName="state" />
+          </div>
+          <div class="field">
+            <label for="postalCode">Postal code</label>
+            <input id="postalCode" formControlName="postalCode" />
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <input id="country" formControlName="country" />
+          </div>
+          <div class="field field--full">
+            <label>Payment method</label>
+            <div class="payment-options">
+              @for (option of paymentOptions; track option.value) {
+                <label [class.is-active]="form.controls.paymentMethod.value === option.value">
+                  <input type="radio" formControlName="paymentMethod" [value]="option.value" />
+                  {{ option.label }}
+                </label>
+              }
+            </div>
+          </div>
+          <div class="field field--full">
+            <label for="notes">Order notes</label>
+            <textarea id="notes" formControlName="notes"></textarea>
+          </div>
+        </div>
+        @if (error()) {
+          <p class="field__error">{{ error() }}</p>
+        }
+        <button class="btn" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Placing order...' : 'Place order' }}
+        </button>
+      </div>
+
+      <aside class="summary">
+        <h2>Order summary</h2>
+        @for (item of items(); track item.id) {
+          <div class="summary__item">
+            <img [src]="item.image" [alt]="item.name" />
+            <div>
+              <strong>{{ item.name }}</strong>
+              <p>{{ item.size }} · {{ item.color }} × {{ item.quantity }}</p>
+            </div>
+            <span>{{ item.price | price: item.discountPercent }}</span>
+          </div>
+        }
+        <div class="summary__row"><span>Subtotal</span><span>{{ summary().subtotal | currency }}</span></div>
+        <div class="summary__row"><span>Discount</span><span>-{{ summary().discount | currency }}</span></div>
+        <div class="summary__row"><span>Shipping</span><span>{{ summary().shipping === 0 ? 'Free' : (summary().shipping | currency) }}</span></div>
+        <div class="summary__row summary__row--total"><span>Total</span><strong>{{ summary().total | currency }}</strong></div>
+      </aside>
+    </form>
+  }
+</section>
