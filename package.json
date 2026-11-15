@@ -21,7 +21,7 @@
     "@primeuix/themes": "^1.2.5",
     "chart.js": "^4.6.1",
     "primeicons": "^8.0.2",
-    "primeng": "^21.1.10",
+    "primeng": "^22.1.5",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
