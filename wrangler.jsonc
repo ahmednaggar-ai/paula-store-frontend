@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paula-store-frontend",
+  "compatibility_date": "2026-11-16",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist/Paula_Store_Frontend/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
