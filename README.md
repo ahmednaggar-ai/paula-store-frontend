@@ -1,39 +1,42 @@
 # PAULA Store Frontend
 
-Standalone Angular e-commerce frontend for **PAULA** — currently focused on two product lines only: motorcycle **hoodies** and motorcycle **masks** (helmet-ready balaclavas).
+Angular storefront and admin dashboard for **PAULA** motorcycle apparel (hoodies and helmet-ready masks).
 
-This project is fully separated from the NestJS backend (`Paula_Store_Backend`). It currently runs against typed mock API services and is structured so switching to the real HTTP API requires only environment configuration.
+The app talks to the Express API in `../Backend` at `http://localhost:3000/api`. Set `useMockApi` to `true` in the environment file only when you want the local mock catalog instead of that API.
 
 ## Stack
 
 - Angular 22 (standalone components)
 - TypeScript (strict)
 - Angular Signals
-- Angular Router + lazy-loaded feature routes
+- Angular Router with lazy-loaded routes
 - Reactive Forms
-- RxJS
-- HttpClient + interceptors
+- RxJS and HttpClient
 - SCSS
-- PrimeNG 22
-- Chart.js (admin sales chart)
+- PrimeNG and Chart.js (admin sales chart)
 
 ## Features
 
 ### Storefront
-- Home, Shop, Product Details, Cart, Checkout
-- About, Contact, FAQ, Order Tracking
-- Filtering (category, price, size, color), sorting, search
-- Image gallery, size/color selection, cart persistence
-- Responsive navigation + mobile menu
+
+- Home, shop, product details, cart, and checkout
+- About, contact, FAQ, and order tracking
+- Category, price, size, and search filters, plus sorting
+- Cart saved in `localStorage`
+- Prices shown in EGP
 
 ### Admin (`/admin`)
-- Separate admin layout (sidebar + header)
-- JWT-ready auth with route guards (not menu hiding)
-- Dashboard stats, sales chart, recent orders, low-stock alerts
-- Products CRUD (images, price, discount, sizes, colors, stock, visibility)
-- Categories, Orders, Customers, Settings
+
+- Login and logout with a JWT from the API
+- Route guards protect the dashboard (hiding a menu item is not enough)
+- Stats, sales chart, recent orders, and low-stock products
+- Products: create, edit, delete, and show or hide
+- Categories, orders, customers, and settings
+- Product and category images upload through the shared image endpoint (maximum 8 images per product)
 
 ## Getting started
+
+Start MongoDB and the API first (`../Backend`: `npm run seed`, then `npm start`). Then:
 
 ```bash
 cd Paula_Store_Frontend
@@ -41,9 +44,7 @@ npm install
 npm start
 ```
 
-App URL: [http://localhost:4200](http://localhost:4200)
-
-### Scripts
+App: [http://localhost:4200](http://localhost:4200)
 
 | Command | Description |
 |---|---|
@@ -52,76 +53,94 @@ App URL: [http://localhost:4200](http://localhost:4200)
 | `npm run watch` | Dev watch build |
 | `npm test` | Unit tests |
 
-## Mock admin login
+## Environment
 
-When `environment.useMockApi` is `true`:
-
-- **Email:** `admin@paula.store`
-- **Password:** `Admin123!`
-
-Protected routes use `adminGuard` / `authGuard`. Final authorization must still be enforced by the backend.
-
-## Backend integration
-
-Environment files:
-
-- `src/environments/environment.ts` (development)
-- `src/environments/environment.production.ts` (production)
-
-Key flags:
+- Development: `src/environments/environment.ts`
+- Production: `src/environments/environment.production.ts`
 
 ```ts
 apiUrl: 'http://localhost:3000/api'
-useMockApi: true
+useMockApi: false
+tokenStorageKey: 'paula_admin_token'
+userStorageKey: 'paula_admin_user'
 ```
 
-To connect the real backend:
+The login form starts empty. The browser can suggest a login it has saved for this site. After `npm run seed` in the API, the admin account is `admin@paula.store` / `Admin123!` (from the API `.env`).
 
-1. Point `apiUrl` at your Nest API.
-2. Set `useMockApi: false`.
-3. Keep the same REST shapes expected by the services under `src/app/core/services/`.
+## Auth
 
-Services already branch on `useMockApi` and otherwise call HttpClient endpoints such as:
+| Action | Request |
+|---|---|
+| Sign in | `POST /api/auth/login` with `{ email, password }` |
+| Sign out | `POST /api/auth/logout` with `Authorization: Bearer <accessToken>` |
 
-- `POST /api/auth/login`
-- `GET/POST/PUT/DELETE /api/products`
-- `GET/POST/PUT/DELETE /api/categories`
-- `GET/PATCH /api/orders`
-- `GET /api/customers`
-- `GET /api/dashboard`
+The access token and user are stored in `localStorage`. Logout calls the API first, then removes `paula_admin_token` and `paula_admin_user`. The API blacklists that token, so a later dashboard request with it returns `401`. Any other `401` also sends the admin back to `/admin/login`.
 
-Auth interceptor attaches `Authorization: Bearer <token>`. Error interceptor logs out on `401`.
+Roles accepted by the dashboard: `admin` and `manager`.
 
-## Architecture
+## API the dashboard uses
+
+Base URL: `http://localhost:3000/api`
+
+Protected calls send `Authorization: Bearer <accessToken>`. Errors use `{ "message": "..." }`.
+
+| Method | Path | Who |
+|---|---|---|
+| `POST` | `/api/auth/login` | Public |
+| `POST` | `/api/auth/logout` | Admin |
+| `GET` | `/api/dashboard` | Admin |
+| `GET` | `/api/products` | Public list. Admin list includes drafts |
+| `GET` | `/api/products/slug/:id` | Public. `:id` may be an id or a slug |
+| `GET` | `/api/products/:id` | Public |
+| `GET` | `/api/products/:id/related?limit=4` | Public |
+| `POST` | `/api/products` | Admin |
+| `PUT` | `/api/products/:id` | Admin |
+| `PATCH` | `/api/products/:id/visibility` | Admin |
+| `DELETE` | `/api/products/:id` | Admin |
+| `GET` | `/api/categories` | Public. Bare array |
+| `GET` | `/api/categories/slug/:slug` | Public |
+| `POST` / `PUT` / `DELETE` | `/api/categories` | Admin |
+| `GET` | `/api/orders` | Admin. Query: `search`, `status`, `customerId` |
+| `GET` | `/api/orders/:id` | Admin |
+| `PATCH` | `/api/orders/:id/status` | Admin. Body: `{ "status": "shipped" }` |
+| `POST` | `/api/orders` | Public checkout |
+| `GET` | `/api/orders/track` | Public. Query: `orderNumber`, `email` |
+| `GET` | `/api/customers` | Admin |
+| `GET` | `/api/customers/:id` | Admin |
+| `POST` | `/api/uploads/images` | Admin. Also `POST /api/uploads` |
+| `GET` | `/api/storefront/bootstrap` | Public |
+| `GET` | `/api/storefront/shop-meta` | Public. Price filter currency is `EGP` |
+| `GET` | `/api/faqs` | Public |
+| `POST` | `/api/contact` | Public |
+| `POST` | `/api/newsletter` | Public |
+
+Product list responses are `{ data, total, page, pageSize }`. Orders, categories, and customers are bare arrays.
+
+Register these routes before `/:id` on the API: `GET /api/orders/track`, `GET /api/products/slug/:id`, `GET /api/categories/slug/:slug`.
+
+### Images
+
+`POST /api/uploads/images` accepts multipart field `files` (bulk) or `file` (one image). JPEG, PNG, WebP, and GIF. At most 8 images per request, and a product can store at most 8 image URLs. The admin form sends `attach=false` and saves the returned URLs with the product or category.
+
+### Checkout rules the API must match
+
+- The client sends `productId`, `size`, `color`, and `quantity`. The API sets prices from the catalog.
+- Sale price is `price * (1 - discountPercent / 100)`, rounded to 2 decimals.
+- Shipping is `0` when the amount after discount is at least `150`, otherwise `12`.
+- New orders start as `pending`. Moving an order to `shipped` without a tracking number sets one.
+
+## Layout
 
 ```text
 src/app/
-  core/
-    auth/
-    guards/
-    interceptors/
-    services/
-    models/
-    data/                # mock catalog (dev only)
-  shared/
-    components/
-    pipes/
-  features/
-    storefront/
-    admin/
-  layouts/
-    storefront-layout/
-    admin-layout/
+  core/          auth, guards, interceptors, services, models
+  shared/        components and pipes
+  features/      storefront and admin pages
+  layouts/       storefront and admin shells
 ```
 
-Business logic lives in services. Components stay presentational and use Signals for UI state.
+Services own the HTTP calls. Pages keep UI state in Signals.
 
 ## Design
 
-Dark charcoal theme, white typography, orange accent (`#E85D04`), bold Oswald/Manrope typography, premium product cards, and distinct but related storefront/admin visual identities.
-
-## Notes
-
-- Cart state is stored in `localStorage` for the storefront session.
-- Image “upload” in admin converts selected files to data URLs for mock mode; replace with real multipart upload when the API is available.
-- Do not treat mock auth as production security.
+Dark charcoal surfaces, white type, orange accent `#E85D04`.
