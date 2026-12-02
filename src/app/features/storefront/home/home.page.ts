@@ -8,6 +8,7 @@ import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { LoadingState } from '../../../shared/components/loading-state/loading-state';
 import { SupportNotice } from '../../../shared/components/support-notice/support-notice';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
+import { resolveMediaUrl } from '../../../core/utils/media-url';
 
 @Component({
   selector: 'app-home-page',
@@ -39,7 +40,7 @@ export class HomePage implements OnInit {
     const image =
       this.landing()?.story.image ||
       this.media()?.heroStory ||
-      '/images/hero/hero-story.jpg';
+      resolveMediaUrl('/images/hero/hero-story.jpg');
     return {
       'background-image': `linear-gradient(160deg, rgba(232, 93, 4, 0.25), transparent 50%), url('${image}')`,
     };
