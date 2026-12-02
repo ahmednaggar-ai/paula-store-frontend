@@ -15,7 +15,7 @@ import {
   ProductPayload,
   RelatedProductsResponse,
 } from '../models';
-import { resolveMediaUrl } from '../utils/media-url';
+import { resolveMediaUrl, toStoredMediaUrl } from '../utils/media-url';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -259,7 +259,7 @@ export class ProductService {
 
   createProduct(payload: ProductPayload): Observable<Product> {
     if (!environment.useMockApi) {
-      return this.http.post<Product>(this.baseUrl, payload);
+      return this.http.post<Product>(this.baseUrl, this.toApiPayload(payload));
     }
 
     const category = MOCK_CATEGORIES.find((c) => c.id === payload.categoryId);
@@ -278,7 +278,7 @@ export class ProductService {
 
   updateProduct(id: string, payload: ProductPayload): Observable<Product> {
     if (!environment.useMockApi) {
-      return this.http.put<Product>(`${this.baseUrl}/${id}`, payload);
+      return this.http.put<Product>(`${this.baseUrl}/${id}`, this.toApiPayload(payload));
     }
 
     const index = this.products.findIndex((p) => p.id === id);
@@ -317,6 +317,10 @@ export class ProductService {
     product.visible = !product.visible;
     product.updatedAt = new Date().toISOString();
     return of(structuredClone(product)).pipe(delay(200));
+  }
+
+  private toApiPayload(payload: ProductPayload): ProductPayload {
+    return { ...payload, images: (payload.images ?? []).map((image) => toStoredMediaUrl(image)) };
   }
 
   private normalizeProduct(product: Product): Product {
