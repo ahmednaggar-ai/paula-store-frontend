@@ -65,7 +65,7 @@ tokenStorageKey: 'paula_admin_token'
 userStorageKey: 'paula_admin_user'
 ```
 
-The login form starts empty. The browser can suggest a login it has saved for this site. After `npm run seed` in the API, the admin account is `admin@paula.store` / `Admin123!` (from the API `.env`).
+The login form starts empty. The browser can suggest a login it has saved for this site. After `npm run seed` in the API, sign in with the admin account set in the API `.env`.
 
 ## Auth
 
